@@ -255,7 +255,7 @@ const config = {
       convolution: true, 
       before: ['preposition', 'propertyMarker'],
       after: ['mathematical_operator'],
-      localHierarchy: [['linearOrderedRange', 'number']],
+      localHierarchy: [['linearlyOrderedRange', 'number']],
       bridge: `{ 
         marker: next(operator('quantity')), 
         dead: true, 
@@ -363,7 +363,7 @@ const template = {
             if (context.marker !== 'unify') {
               return
             }
-            if (context.terms[0].marker == 'linearOrderedRange') {
+            if (context.terms[0].marker == 'linearlyOrderedRange') {
             } else {
               return context.terms.every((term) => isA(term, 'quantity')) && context.terms.every((term) => term.instance)
             }

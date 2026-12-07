@@ -173,7 +173,7 @@ const config = {
           if (context.query) {
             const object = context.object
             let pattern, value
-            if (isA(context.propertyValue, 'linearOrderedRange') && context.propertyValue.isPropertyValue) {
+            if (isA(context.propertyValue, 'linearlyOrderedRange') && context.propertyValue.isPropertyValue) {
               const lor = { ...context.propertyValue }
               lor.from = lor.from.quantity
               lor.to = lor.to.quantity

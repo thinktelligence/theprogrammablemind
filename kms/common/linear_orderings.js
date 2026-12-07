@@ -10,7 +10,7 @@ const config = {
   name: 'linear_orderings',
   operators: [
     "([linearlyOrdered])",
-    "(value [linearOrderedRange|to] value)",
+    "(value [linearlyOrderedRange|to] value)",
     // "([fromLO|from] (linearlyOrdered/*) (to/*) (linearlyOrdered/*))",
     // "at least (linearlyOrdered/*)",
     // "at most (linearlyOrdered/*)",
@@ -21,7 +21,7 @@ const config = {
       initial: { rangeableWith: ['linearlyOrdered'] },
     }, 
     {
-      id: "linearOrderedRange",
+      id: "linearlyOrderedRange",
       // isA: ['number'],
       before: ['preposition'],
       selector: {
@@ -47,7 +47,7 @@ const config = {
   semantics: [
     {
       where: where(),
-      match: ({context, debug}) => context.marker == 'unify' && context.terms[0].marker == 'linearOrderedRange',
+      match: ({context, debug}) => context.marker == 'unify' && context.terms[0].marker == 'linearlyOrderedRange',
       apply: async ({context, resolveEvaluate, compare, callId}) => {
         const { from, to } = context.terms[0]
         const value = context.terms[1]

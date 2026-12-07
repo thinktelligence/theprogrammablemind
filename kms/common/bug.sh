@@ -1110,6 +1110,10 @@ DONE node time -q 'bob is 6 years old\nwho is 12 months old to 5 years old' -g -
 DONE node time -q 'bob is 4 years old\nwho is 12 months to 5 years old' -g -d
 DONE    node time -q 'bob is 11 months old\nwho is 12 months to 5 years old' -g -d
 DONE node time -q 'bob is 24 years old\nwhose age is 24 years old' -g -d
+DONE node time -q 'bob is 4 years old\nwho is 12 months to 5 years old' -g -d
+
+node time -q 'bob is 4 years old\nwho is between 1 to 5 year old' -g -d
+node time -q 'bob is 4 years old\nwho is between 1 and 5 year old' -g -d
 
 who is older than bob
           5 years old
@@ -1117,7 +1121,6 @@ who is older than bob
 who is the oldest
   who is the oldest man
 
-TODO node time -q 'bob is 4 years old\nwho is 12 months to 5 years old' -g -d
 from 22 to 28
 between 22 and 28
 at least 27
@@ -1141,5 +1144,3 @@ node time -q "bob is 23 years old\nwhat is known about bob" -g -d
 node time -q 'bob is 23 years old\nis bob 23 years old' -g -d
 are 24 to 30 years old
 under 20 years old is a youth ...
-
-node reminders -q 'remind me to go to regina\nremind me to go to saskatoon\nmonday at 10 am\ntuesday at 9 am' -g -d
