@@ -10,7 +10,10 @@ const config = {
     "([listable])",
   ],
   bridges: [
-    { id: "unknown", level: 0, bridge: "{ ...operator, unknown: true, dead: true }" },
+    { 
+      id: "unknown", 
+      initial: { unknown: true, dead: true },
+    },
     { id: "listable", },
   ],
   words: {
@@ -26,7 +29,7 @@ const config = {
         is_unknown: true, 
         allow_partial_matches: false, 
         defs: [ 
-          { id: 'unknown', initial: "{ value: text, unknown: true }" } 
+          { id: 'unknown', initial: "{ value: text, unknown: true, dead: true }" } 
         ] 
       },
     ],
@@ -53,7 +56,7 @@ function initializer({objects, config, isModule}) {
           pattern: [{ type: 'alphanumeric' }, { repeat: true }, { end: true }, { suffix: true }, suffix],
           scale: 0.8,
           allow_partial_matches: false,
-          defs: [{id: "unknown", uuid: '1', initial: "{ value: text, unknown: true }" }]
+          defs: [{id: "unknown", uuid: '1', initial: "{ value: text, unknown: true, dead: true, suffix: true }" }]
         })
       }
     })
