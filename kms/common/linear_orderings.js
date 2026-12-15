@@ -7,10 +7,10 @@ const gdefaults = require('./gdefaults')
 const sdefaults = require('./sdefaults')
 
 const config = {
-  name: 'linear_orderings',
   operators: [
     "([linearlyOrdered])",
     "(value [linearlyOrderedRange|to] value)",
+    "(<betweenLOR|between> (linearlyOrderedRange))",
     // "([fromLO|from] (linearlyOrdered/*) (to/*) (linearlyOrdered/*))",
     // "at least (linearlyOrdered/*)",
     // "at most (linearlyOrdered/*)",
@@ -21,16 +21,27 @@ const config = {
       initial: { rangeableWith: ['linearlyOrdered'] },
     }, 
     {
+      id: "betweenLOR",
+      after: ['linearlyOrderedRange'],
+      // isA: ['queryable'],
+      enhanced_associations: true,
+      bridge: `{
+        ...next(after[0]),
+        between: operator,
+        interpolate: append([{ property: 'between' }], after[0].interpolate)
+      }`,
+    }, 
+    {
       id: "linearlyOrderedRange",
       // isA: ['number'],
       before: ['preposition'],
+      //isA: ['queryable'],
       selector: {
         match: "applicable",
         left: [ { pattern: '(@<= linearlyOrdered && @<=contexts[1].rangeableWith)' } ],
         right: [ { pattern: '(@<= linearlyOrdered && @<=contexts[-1].rangeableWith)' } ],
-        passthrough: true
       },
-      enhanced_associations: false,
+      enhanced_associations: true,
       bridge: `{
         ...next(operator),
         localHierarchy: [before[0].marker.id],
@@ -76,8 +87,20 @@ function initializer({objects, config, isModule}) {
   )
 }
 
+const template = {
+  configs: [
+    config,
+    ({config}) => {
+      if (config.exists('queryable')) {
+        config.addHierarchy('linearlyOrderedRange', 'queryable')
+      }
+    }
+  ]
+}
+
 knowledgeModule( { 
-  config,
+  config: { name: 'linear_orderings' },
+  template,
   includes: [pos, gdefaults, sdefaults],
   initializer,
   instance,
