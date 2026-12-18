@@ -1108,14 +1108,13 @@ DONE node time -q 'bob is 3 years old\nwho is 3 to 40 months old' -g -d
 DONE node time -q 'bob is 3 years old\nwho is 12 months old' -g -d
 DONE node time -q 'bob is 6 years old\nwho is 12 months old to 5 years old' -g -d
 DONE node time -q 'bob is 4 years old\nwho is 12 months to 5 years old' -g -d
-DONE    node time -q 'bob is 11 months old\nwho is 12 months to 5 years old' -g -d
+DONE node time -q 'bob is 11 months old\nwho is 12 months to 5 years old' -g -d
 DONE node time -q 'bob is 24 years old\nwhose age is 24 years old' -g -d
 DONE node time -q 'bob is 4 years old\nwho is 12 months to 5 years old' -g -d
 DONE node time -q 'bob is 4 years old\nwho is between 1 to 5 year old' -g -d
-
-  WORKING node time -q 'between 1 and 5 years' -g -d -ea
-  PARKED node time -q 'between 1 and 5 years old' -g -d -ea
-  PARKED node time -q 'bob is 4 years old\nwho is between 1 and 5 year old' -g -d
+DONE node time -q 'between 1 and 5 years' -g -d -ea
+DONE node time -q 'between 1 and 5 years old' -g -d -ea
+DONE node time -q 'bob is 4 years old\nwho is between 1 and 5 year old' -g -d
 
 who is older than bob
           5 years old
