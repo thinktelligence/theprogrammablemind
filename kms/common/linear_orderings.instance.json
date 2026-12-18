@@ -4,7 +4,9 @@
       "operators": [
         "([linearlyOrdered])",
         "(value [linearlyOrderedRange|to] value)",
-        "(<betweenLOR|between> (linearlyOrderedRange))"
+        "(<betweenLOR|between> (linearlyOrderedRange))",
+        "(([betweenLORA|between]) value [linearlyOrderedRangeAnd|and] value)",
+        "([linearlyOrderedRange|])"
       ],
       "bridges": [
         {
@@ -22,6 +24,52 @@
           ],
           "enhanced_associations": true,
           "bridge": "{\n        ...next(after[0]),\n        between: operator,\n        interpolate: append([{ property: 'between' }], after[0].interpolate)\n      }"
+        },
+        {
+          "id": "betweenLORA",
+          "enhanced_associations": true
+        },
+        {
+          "id": "linearlyOrderedRangeAnd",
+          "before": [
+            "preposition"
+          ],
+          "selector": {
+            "match": "applicable",
+            "left": [
+              {
+                "pattern": "(@<= betweenLORA)"
+              },
+              {
+                "pattern": "(@<= linearlyOrdered && @<=contexts[1].rangeableWith)"
+              }
+            ],
+            "right": [
+              {
+                "pattern": "(@<= linearlyOrdered && @<=contexts[-1].rangeableWith)"
+              }
+            ]
+          },
+          "enhanced_associations": true,
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[-1].marker.id],\n        marker: find('linearlyOrderedRange'),\n        between: contexts[-2],\n        dead: true,\n        operator: operator,\n        ...project(contexts[-1], default(contexts[-1].floaters, [])),\n        instance: or(contexts[-1].instance, contexts[1].instance),\n        from: contexts[-1],\n        to: contexts[1],\n        interpolate: [{ property: 'between' }, { property: 'from' }, { property: 'operator' }, { property: 'to' }]\n      }",
+          "check": [
+            "marker",
+            "text",
+            "verbatim",
+            "value",
+            "evalue",
+            "isResponse",
+            {
+              "properties": "modifiers"
+            },
+            {
+              "properties": "postModifiers"
+            },
+            "between",
+            "to",
+            "from",
+            "types"
+          ]
         },
         {
           "id": "linearlyOrderedRange",
@@ -70,7 +118,7 @@
       ]
     },
     {
-      "apply": "({config}) => {\n      if (config.exists('queryable')) {\n        config.addHierarchy('linearlyOrderedRange', 'queryable')\n      }\n    }"
+      "apply": "({config}) => {\n      if (config.exists('queryable')) {\n        config.addHierarchy('linearlyOrderedRange', 'queryable')\n        config.addHierarchy('linearlyOrderedRangeAnd', 'queryable')\n      }\n      if (config.exists('list')) {\n        config.updateBridge('list', ({ bridge }) => {\n          if (!bridge.preferOver) {\n            bridge.preferOver = []\n          }\n          bridge.preferOver.push(\"linearlyOrderedRangeAnd\")\n        })\n      }\n    }"
     }
   ],
   "resultss": [
@@ -79,7 +127,9 @@
       "operators": [
         "([linearlyOrdered])",
         "(value [linearlyOrderedRange|to] value)",
-        "(<betweenLOR|between> (linearlyOrderedRange))"
+        "(<betweenLOR|between> (linearlyOrderedRange))",
+        "(([betweenLORA|between]) value [linearlyOrderedRangeAnd|and] value)",
+        "([linearlyOrderedRange|])"
       ],
       "bridges": [
         {
@@ -97,6 +147,52 @@
           ],
           "enhanced_associations": true,
           "bridge": "{\n        ...next(after[0]),\n        between: operator,\n        interpolate: append([{ property: 'between' }], after[0].interpolate)\n      }"
+        },
+        {
+          "id": "betweenLORA",
+          "enhanced_associations": true
+        },
+        {
+          "id": "linearlyOrderedRangeAnd",
+          "before": [
+            "preposition"
+          ],
+          "selector": {
+            "match": "applicable",
+            "left": [
+              {
+                "pattern": "(@<= betweenLORA)"
+              },
+              {
+                "pattern": "(@<= linearlyOrdered && @<=contexts[1].rangeableWith)"
+              }
+            ],
+            "right": [
+              {
+                "pattern": "(@<= linearlyOrdered && @<=contexts[-1].rangeableWith)"
+              }
+            ]
+          },
+          "enhanced_associations": true,
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[-1].marker.id],\n        marker: find('linearlyOrderedRange'),\n        between: contexts[-2],\n        dead: true,\n        operator: operator,\n        ...project(contexts[-1], default(contexts[-1].floaters, [])),\n        instance: or(contexts[-1].instance, contexts[1].instance),\n        from: contexts[-1],\n        to: contexts[1],\n        interpolate: [{ property: 'between' }, { property: 'from' }, { property: 'operator' }, { property: 'to' }]\n      }",
+          "check": [
+            "marker",
+            "text",
+            "verbatim",
+            "value",
+            "evalue",
+            "isResponse",
+            {
+              "properties": "modifiers"
+            },
+            {
+              "properties": "postModifiers"
+            },
+            "between",
+            "to",
+            "from",
+            "types"
+          ]
         },
         {
           "id": "linearlyOrderedRange",
@@ -137,14 +233,17 @@
           ]
         }
       ],
+      "associations": {
+        "positive": []
+      },
       "semantics": [
         {
-          "where": "/home/dev/code/theprogrammablemind/kms/common/linear_orderings.js:60"
+          "where": "/home/dev/code/theprogrammablemind/kms/common/linear_orderings.js:100"
         }
       ]
     },
     {
-      "apply": "({config}) => {\n      if (config.exists('queryable')) {\n        config.addHierarchy('linearlyOrderedRange', 'queryable')\n      }\n    }"
+      "apply": "({config}) => {\n      if (config.exists('queryable')) {\n        config.addHierarchy('linearlyOrderedRange', 'queryable')\n        config.addHierarchy('linearlyOrderedRangeAnd', 'queryable')\n      }\n      if (config.exists('list')) {\n        config.updateBridge('list', ({ bridge }) => {\n          if (!bridge.preferOver) {\n            bridge.preferOver = []\n          }\n          bridge.preferOver.push(\"linearlyOrderedRangeAnd\")\n        })\n      }\n    }"
     }
   ],
   "fragments": [],
