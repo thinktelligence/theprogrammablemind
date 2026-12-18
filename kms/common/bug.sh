@@ -1116,14 +1116,16 @@ DONE node time -q 'between 1 and 5 years' -g -d -ea
 DONE node time -q 'between 1 and 5 years old' -g -d -ea
 DONE node time -q 'bob is 4 years old\nwho is between 1 and 5 year old' -g -d
 
+WORKING node time -q 'bob is 4 years old\nwho is at least 3 years old' -g -d
+
 who is older than bob
           5 years old
           5 years
 who is the oldest
   who is the oldest man
 
-from 22 to 28
-between 22 and 28
+DONE from 22 to 28
+DONE between 22 and 28
 at least 27
 at most 28
 less than 22

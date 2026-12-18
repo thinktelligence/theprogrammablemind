@@ -4,6 +4,8 @@
       "operators": [
         "([linearlyOrdered])",
         "(value [linearlyOrderedRange|to] value)",
+        "([LORAtLeast|] (linearlyOrdered))",
+        "([LORAtMost|] (linearlyOrdered))",
         "(<betweenLOR|between> (linearlyOrderedRange))",
         "(([betweenLORA|between]) value [linearlyOrderedRangeAnd|and] value)",
         "([linearlyOrderedRange|])"
@@ -90,7 +92,7 @@
             ]
           },
           "enhanced_associations": true,
-          "bridge": "{\n        ...next(operator),\n        localHierarchy: [before[0].marker.id],\n        operator: operator,\n        ...project(before[0], default(before[0].floaters, [])),\n        instance: or(before[0].instance, after[0].instance),\n        from: before[0],\n        to: after[0],\n        interpolate: [{ property: 'from' }, { property: 'operator' }, { property: 'to' }]\n      }",
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[-1].marker.id],\n        operator: operator,\n        ...project(contexts[-1], default(contexts[-1].floaters, [])),\n        instance: or(contexts[-1].instance, contexts[1].instance),\n        from: contexts[-1],\n        to: contexts[1],\n        interpolate: [{ property: 'from' }, { property: 'operator' }, { property: 'to' }]\n      }",
           "check": [
             "marker",
             "text",
@@ -108,12 +110,72 @@
             "from",
             "types"
           ]
+        },
+        {
+          "id": "LORAtLeast",
+          "isA": [
+            "linearlyOrderedRange"
+          ],
+          "before": [
+            "preposition"
+          ],
+          "words": [
+            "at least"
+          ],
+          "enhanced_associations": true,
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[1].marker.id],\n        operator: operator,\n        instance: contexts[1].instance,\n        from: contexts[1],\n        interpolate: [{ property: 'operator' }, { property: 'from' }]\n      }",
+          "check": [
+            "marker",
+            "text",
+            "verbatim",
+            "value",
+            "evalue",
+            "isResponse",
+            {
+              "properties": "modifiers"
+            },
+            {
+              "properties": "postModifiers"
+            },
+            "from",
+            "types"
+          ]
+        },
+        {
+          "id": "LORAtMost",
+          "isA": [
+            "linearlyOrderedRange"
+          ],
+          "before": [
+            "preposition"
+          ],
+          "words": [
+            "at most"
+          ],
+          "enhanced_associations": true,
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[1].marker.id],\n        operator: operator,\n        instance: contexts[1].instance,\n        to: contexts[1],\n        interpolate: [{ property: 'operator' }, { property: 'to' }]\n      }",
+          "check": [
+            "marker",
+            "text",
+            "verbatim",
+            "value",
+            "evalue",
+            "isResponse",
+            {
+              "properties": "modifiers"
+            },
+            {
+              "properties": "postModifiers"
+            },
+            "from",
+            "types"
+          ]
         }
       ],
       "semantics": [
         {
-          "match": "({context, debug}) => context.marker == 'unify' && context.terms[0].marker == 'linearlyOrderedRange'",
-          "apply": "async ({context, resolveEvaluate, compare, callId}) => {\n        const { from, to } = context.terms[0]\n        const value = context.terms[1]\n        const f = await compare(from, value)\n        const t = await compare(value, to)\n        if (f && t && f !== '>' && t !== '>') {\n          resolveEvaluate(context, value)\n        } else {\n          resolveEvaluate(context, false)\n        }\n      }"
+          "match": "({context, debug, isA}) => context.marker == 'unify' && isA(context.terms[0], 'linearlyOrderedRange')",
+          "apply": "async ({context, resolveEvaluate, compare, callId}) => {\n        const { from, to } = context.terms[0]\n        const value = context.terms[1]\n        const f = from ? await compare(from, value) : 'skip'\n        const t = to ? await compare(value, to) : 'skip'\n        if (f && t && f !== '>' && t !== '>') {\n          resolveEvaluate(context, value)\n        } else {\n          resolveEvaluate(context, false)\n        }\n      }"
         }
       ]
     },
@@ -127,6 +189,8 @@
       "operators": [
         "([linearlyOrdered])",
         "(value [linearlyOrderedRange|to] value)",
+        "([LORAtLeast|] (linearlyOrdered))",
+        "([LORAtMost|] (linearlyOrdered))",
         "(<betweenLOR|between> (linearlyOrderedRange))",
         "(([betweenLORA|between]) value [linearlyOrderedRangeAnd|and] value)",
         "([linearlyOrderedRange|])"
@@ -213,7 +277,7 @@
             ]
           },
           "enhanced_associations": true,
-          "bridge": "{\n        ...next(operator),\n        localHierarchy: [before[0].marker.id],\n        operator: operator,\n        ...project(before[0], default(before[0].floaters, [])),\n        instance: or(before[0].instance, after[0].instance),\n        from: before[0],\n        to: after[0],\n        interpolate: [{ property: 'from' }, { property: 'operator' }, { property: 'to' }]\n      }",
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[-1].marker.id],\n        operator: operator,\n        ...project(contexts[-1], default(contexts[-1].floaters, [])),\n        instance: or(contexts[-1].instance, contexts[1].instance),\n        from: contexts[-1],\n        to: contexts[1],\n        interpolate: [{ property: 'from' }, { property: 'operator' }, { property: 'to' }]\n      }",
           "check": [
             "marker",
             "text",
@@ -231,14 +295,71 @@
             "from",
             "types"
           ]
+        },
+        {
+          "id": "LORAtLeast",
+          "isA": [
+            "linearlyOrderedRange"
+          ],
+          "before": [
+            "preposition"
+          ],
+          "words": [
+            "at least"
+          ],
+          "enhanced_associations": true,
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[1].marker.id],\n        operator: operator,\n        instance: contexts[1].instance,\n        from: contexts[1],\n        interpolate: [{ property: 'operator' }, { property: 'from' }]\n      }",
+          "check": [
+            "marker",
+            "text",
+            "verbatim",
+            "value",
+            "evalue",
+            "isResponse",
+            {
+              "properties": "modifiers"
+            },
+            {
+              "properties": "postModifiers"
+            },
+            "from",
+            "types"
+          ]
+        },
+        {
+          "id": "LORAtMost",
+          "isA": [
+            "linearlyOrderedRange"
+          ],
+          "before": [
+            "preposition"
+          ],
+          "words": [
+            "at most"
+          ],
+          "enhanced_associations": true,
+          "bridge": "{\n        ...next(operator),\n        localHierarchy: [contexts[1].marker.id],\n        operator: operator,\n        instance: contexts[1].instance,\n        to: contexts[1],\n        interpolate: [{ property: 'operator' }, { property: 'to' }]\n      }",
+          "check": [
+            "marker",
+            "text",
+            "verbatim",
+            "value",
+            "evalue",
+            "isResponse",
+            {
+              "properties": "modifiers"
+            },
+            {
+              "properties": "postModifiers"
+            },
+            "from",
+            "types"
+          ]
         }
       ],
-      "associations": {
-        "positive": []
-      },
       "semantics": [
         {
-          "where": "/home/dev/code/theprogrammablemind/kms/common/linear_orderings.js:100"
+          "where": "/home/dev/code/theprogrammablemind/kms/common/linear_orderings.js:124"
         }
       ]
     },

@@ -10,6 +10,8 @@ const config = {
   operators: [
     "([linearlyOrdered])",
     "(value [linearlyOrderedRange|to] value)",
+    "([LORAtLeast|] (linearlyOrdered))",
+    "([LORAtMost|] (linearlyOrdered))",
     "(<betweenLOR|between> (linearlyOrderedRange))",
     "(([betweenLORA|between]) value [linearlyOrderedRangeAnd|and] value)",
     "([linearlyOrderedRange|])",
@@ -39,7 +41,6 @@ const config = {
     {
       id: "linearlyOrderedRangeAnd",
       before: ['preposition'],
-      // isA: ['queryable'],
       selector: {
         match: "applicable",
         left: [ 
@@ -66,9 +67,7 @@ const config = {
     },
     {
       id: "linearlyOrderedRange",
-      // isA: ['number'],
       before: ['preposition'],
-      //isA: ['queryable'],
       selector: {
         match: "applicable",
         left: [ { pattern: '(@<= linearlyOrdered && @<=contexts[1].rangeableWith)' } ],
@@ -77,26 +76,58 @@ const config = {
       enhanced_associations: true,
       bridge: `{
         ...next(operator),
-        localHierarchy: [before[0].marker.id],
+        localHierarchy: [contexts[-1].marker.id],
         operator: operator,
-        ...project(before[0], default(before[0].floaters, [])),
-        instance: or(before[0].instance, after[0].instance),
-        from: before[0],
-        to: after[0],
+        ...project(contexts[-1], default(contexts[-1].floaters, [])),
+        instance: or(contexts[-1].instance, contexts[1].instance),
+        from: contexts[-1],
+        to: contexts[1],
         interpolate: [{ property: 'from' }, { property: 'operator' }, { property: 'to' }]
       }`,
       check: defaultContextCheckProperties(['to', 'from', 'types'])
+    },
+    {
+      id: "LORAtLeast",
+      isA: ['linearlyOrderedRange'],
+      before: ['preposition'],
+      words: ['at least'],
+      enhanced_associations: true,
+      bridge: `{
+        ...next(operator),
+        localHierarchy: [contexts[1].marker.id],
+        operator: operator,
+        instance: contexts[1].instance,
+        from: contexts[1],
+        interpolate: [{ property: 'operator' }, { property: 'from' }]
+      }`,
+      check: defaultContextCheckProperties(['from', 'types'])
+    },
+    {
+      id: "LORAtMost",
+      isA: ['linearlyOrderedRange'],
+      before: ['preposition'],
+      words: ['at most'],
+      enhanced_associations: true,
+      bridge: `{
+        ...next(operator),
+        localHierarchy: [contexts[1].marker.id],
+        operator: operator,
+        instance: contexts[1].instance,
+        to: contexts[1],
+        interpolate: [{ property: 'operator' }, { property: 'to' }]
+      }`,
+      check: defaultContextCheckProperties(['from', 'types'])
     },
   ],
   semantics: [
     {
       where: where(),
-      match: ({context, debug}) => context.marker == 'unify' && context.terms[0].marker == 'linearlyOrderedRange',
+      match: ({context, debug, isA}) => context.marker == 'unify' && isA(context.terms[0], 'linearlyOrderedRange'),
       apply: async ({context, resolveEvaluate, compare, callId}) => {
         const { from, to } = context.terms[0]
         const value = context.terms[1]
-        const f = await compare(from, value)
-        const t = await compare(value, to)
+        const f = from ? await compare(from, value) : 'skip'
+        const t = to ? await compare(value, to) : 'skip'
         if (f && t && f !== '>' && t !== '>') {
           resolveEvaluate(context, value)
         } else {

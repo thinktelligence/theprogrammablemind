@@ -363,7 +363,7 @@ const template = {
             if (context.marker !== 'unify') {
               return
             }
-            if (context.terms[0].marker == 'linearlyOrderedRange') {
+            if (isA(context.terms[0].marker, 'linearlyOrderedRange')) {
             } else {
               return context.terms.every((term) => isA(term, 'quantity')) && context.terms.every((term) => term.instance)
             }
