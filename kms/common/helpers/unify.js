@@ -16,7 +16,7 @@ async function unify_helper (args, pattern, template, value) {
       if (v.unknown && !t.value) {
         return true;
       }
-      return this.isA(v.value, t.value)
+      return args.isA(v.value, t.value)
     }   
 
     /* wtf

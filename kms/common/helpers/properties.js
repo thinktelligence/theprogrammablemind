@@ -6,7 +6,7 @@ const deepEqual = require('deep-equal')
 const { chooseNumber } = require('../helpers.js')
 const { Frankenhash } = require('./frankenhash.js')
 const { compose, translationMapping, translationMappingToInstantiatorMappings } = require('./meta.js')
-const { relation_unify_helper } = require('./unify.js')
+const { unify_helper } = require('./unify.js')
 
 class API {
   constructor() {
@@ -468,7 +468,7 @@ class API {
   async relation_unify (context, pattern) {
     const andTheAnswerIs = []
     for (const relation of this._objects.relations) {
-      if (await relation_unify_helper(this.args, pattern, context, relation)) {
+      if (await unify_helper(this.args, pattern, context, relation)) {
         const queriedArgs = pattern.filter( (arg) => context[arg].query )
         if (queriedArgs.length == 1) {
           relation[queriedArgs[0]] = { ...relation[queriedArgs[0]], focus: true }
