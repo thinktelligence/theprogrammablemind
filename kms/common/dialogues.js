@@ -718,7 +718,7 @@ const config = {
       priority: -1,
       apply: async ({context, kms, e}) => {
         const api = kms.stm.api
-        context.value = api.getVariable(context)
+        context.value = await api.getVariable(context)
         if (context.value && context.value.marker) {
           context.evalue = await e(context.value, where())
         }

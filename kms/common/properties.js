@@ -1146,7 +1146,7 @@ const config = {
           if (!objectContext.value) {
             return objectContext;
           }
-          let objectValue = kms.stm.api.getVariable(objectContext);
+          let objectValue = await kms.stm.api.getVariable(objectContext);
           if (!objectValue) {
             objectValue = objectContext.value
           }

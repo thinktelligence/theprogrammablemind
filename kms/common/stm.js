@@ -224,7 +224,7 @@ class API {
     }
   }
 
-  getVariable(context) {
+  async getVariable(context) {
     if (!context || context.marker == 'mentions') {
       return
     }

@@ -545,7 +545,7 @@ class API {
     if (!context) {
       return;
     }
-    return this._km("stm").api.getVariable(context) || context.value;
+    return await this._km("stm").api.getVariable(context) || context.value;
   }
 
   async getProperty(object, property) {
