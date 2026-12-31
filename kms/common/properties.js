@@ -821,11 +821,11 @@ const config = {
     {
       notes: `setter for relation based verbs`,
       match: ({context}) => context.relationBacked && !context.toVoice && context.isVerb,
-      apply: ({context, km, hierarchy, config}) => {
+      apply: async ({context, km, hierarchy, config}) => {
         const api = km('properties').api
         // add types for arguments
         for (const argument of context.focusable || []) {
-          const value = api.toValue(context[argument])
+          const value = await api.toValue(context[argument])
           if (value) {
             const minimas = hierarchy.minima(context[argument].types)
             for (const type of minimas) {

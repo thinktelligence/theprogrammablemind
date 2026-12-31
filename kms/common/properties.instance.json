@@ -927,7 +927,7 @@
         },
         {
           "match": "({context}) => context.relationBacked && !context.toVoice && context.isVerb",
-          "apply": "({context, km, hierarchy, config}) => {\n        const api = km('properties').api\n        // add types for arguments\n        for (const argument of context.focusable || []) {\n          const value = api.toValue(context[argument])\n          if (value) {\n            const minimas = hierarchy.minima(context[argument].types)\n            for (const type of minimas) {\n              if (config.exists(value)) {\n                config.addHierarchy(value, type);\n              }\n            }\n          }\n        }\n        api.relation_add(context)\n      }"
+          "apply": "async ({context, km, hierarchy, config}) => {\n        const api = km('properties').api\n        // add types for arguments\n        for (const argument of context.focusable || []) {\n          const value = await api.toValue(context[argument])\n          if (value) {\n            const minimas = hierarchy.minima(context[argument].types)\n            for (const type of minimas) {\n              if (config.exists(value)) {\n                config.addHierarchy(value, type);\n              }\n            }\n          }\n        }\n        api.relation_add(context)\n      }"
         },
         {
           "match": "({context}) => context.query && (context.orderingArgs && Object.keys(context.orderingArgs).length !== 0)",

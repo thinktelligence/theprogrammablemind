@@ -538,7 +538,7 @@ class API {
     return this.propertiesFH.getHandler([object, property])
   }
 
-  toValue(context) {
+  async toValue(context) {
     if (typeof context == 'string') {
       return context
     }
@@ -549,8 +549,8 @@ class API {
   }
 
   async getProperty(object, property) {
-    object = this.toValue(object)
-    property = this.toValue(property)
+    object = await this.toValue(object)
+    property = await this.toValue(property)
     const handler = this.propertiesFH.getHandler([object, property])
     if (handler) {
       return await handler.getValue([object, property])
@@ -646,8 +646,8 @@ class API {
 
   // NOT DONE
   async knownProperty(object, property) {
-    object = this.toValue(object)
-    property = this.toValue(property)
+    object = await this.toValue(object)
+    property = await this.toValue(property)
     if (property == 'property') {
       const objectProps = await this.propertiesFH.getValue([object])
       return !_.isEmpty(objectProps)
