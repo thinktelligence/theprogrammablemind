@@ -23,8 +23,8 @@ class API {
   }
 
   // used by mongo km
-  get(type, name) {
-    return this.args.kms.stm.api.recall({ 
+  async get(type, name) {
+    return await this.args.kms.stm.api.recall({ 
       context: type, 
       condition: (context) => {
         if (context.namespaced?.nameable && context.namespaced.nameable.names) {

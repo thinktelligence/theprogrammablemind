@@ -80,7 +80,7 @@ class API {
     helpers.unshiftL(frameOfReference.mentioned, concept, this.maximumMentioned)
   }
 
-  recall({ context, frameOfReference, useHierarchy=true, all, stopCondition = (() => false), condition = (() => true), filter = ((result) => result) } = {}) {
+  async recall({ context, frameOfReference, useHierarchy=true, all, stopCondition = (() => false), condition = (() => true), filter = ((result) => result) } = {}) {
     let mentioned = this._objects.mentioned.filter((m) => !m.namespaced?.stm?.deleted)
     let reversed = false
     if (frameOfReference) {
@@ -228,7 +228,7 @@ class API {
     if (!context || context.marker == 'mentions') {
       return
     }
-    let valueNew = this.recall({ context, useHierarchy: false, condition: (context) => context.isVariable })
+    let valueNew = await this.recall({ context, useHierarchy: false, condition: (context) => context.isVariable })
     if (valueNew && valueNew.value) {
       valueNew = valueNew.value
     }
@@ -339,8 +339,8 @@ const config = {
     {
       where: where(),
       match: ({context}) => context.marker == 'mentions',
-      apply: ({context, kms, toList, resolveEvaluate}) => {
-        const value = kms.stm.api.recall(context.args)
+      apply: async ({context, kms, toList, resolveEvaluate}) => {
+        const value = await kms.stm.api.recall(context.args)
         if (value) {
           resolveEvaluate(context, value)
         }
