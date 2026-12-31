@@ -6,6 +6,7 @@ const deepEqual = require('deep-equal')
 const { chooseNumber } = require('../helpers.js')
 const { Frankenhash } = require('./frankenhash.js')
 const { compose, translationMapping, translationMappingToInstantiatorMappings } = require('./meta.js')
+const { relation_unify_helper } = require('./unify.js')
 
 class API {
   constructor() {
@@ -464,61 +465,11 @@ class API {
     return value
   }
 
-  async relation_unify_helper (args, template, value) {
-    const matches = (t, v) => {
-      if (typeof t == 'string' || typeof v == 'string') {
-        return t == v
-      }
-
-      if (!t || !v) {
-        return null
-      }
-
-      if (t.query) {
-        return true
-      }
-
-      if (t.concept) {
-        // const api = args.km('properties').api
-        if (v.unknown && !t.value) {
-          return true;
-        }
-        return this.isA(v.value, t.value)
-      }
-
-      /* wtf
-      if (!t.value && !v.value) {
-        return this.isA(v.value, t.value);
-      }
-      */
-
-      return t.value && v.value && t.value == v.value
-    }
-
-    for (const arg of args) {
-      const u = await this.args.unify(template[arg], value[arg])
-      if (u?.marker == 'undefined') {
-        return false
-      }
-      if (u !== undefined) {
-        if (u) {
-          continue
-        } else {
-          return false
-        }
-      }
-      if (!matches(template[arg], value[arg])) {
-        return null
-      }
-    }
-    return value
-  }
-
-  async relation_unify (context, args) {
+  async relation_unify (context, pattern) {
     const andTheAnswerIs = []
     for (const relation of this._objects.relations) {
-      if (await this.relation_unify_helper(args, context, relation)) {
-        const queriedArgs = args.filter( (arg) => context[arg].query )
+      if (await relation_unify_helper(this.args, pattern, context, relation)) {
+        const queriedArgs = pattern.filter( (arg) => context[arg].query )
         if (queriedArgs.length == 1) {
           relation[queriedArgs[0]] = { ...relation[queriedArgs[0]], focus: true }
         }

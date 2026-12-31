@@ -739,13 +739,6 @@ function initializer({objects, config, isModule}) {
       }
     },
     values: propertyToArray,
-    unify: async (term1, term2) => {
-      const unification = await e({
-        marker: 'unify',
-        terms: [term1, term2],
-      }, where())
-      return unification?.evalue
-    }
   }))
   objects.mentioned = []
   objects.variables = {
