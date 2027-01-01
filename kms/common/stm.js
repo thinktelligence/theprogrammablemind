@@ -4,6 +4,7 @@ const helpers = require('./helpers')
 const helpers_conjunction = require('./helpers/conjunction')
 const articles = require('./articles')
 const evaluate = require('./evaluate')
+const { unify_helper } = require('./helpers/unify.js')
 const stm_tests = require('./stm.test.json')
 
 class API {
@@ -119,7 +120,8 @@ class API {
       if (stopCondition(m)) {
         break
       }
-      if (context.value && (context.value == m.marker || context.value == m.value)) {
+      // if (context.value && (context.value == m.marker || context.value == m.value)) {
+      if (await unify_helper(this.args, context, m)) {
         findCounter += 1
         if (findPrevious && findCounter < 2) {
           continue

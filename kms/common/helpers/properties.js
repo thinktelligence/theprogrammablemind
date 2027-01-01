@@ -468,7 +468,7 @@ class API {
   async relation_unify (context, pattern) {
     const andTheAnswerIs = []
     for (const relation of this._objects.relations) {
-      if (await unify_helper(this.args, pattern, context, relation)) {
+      if (await unify_helper(this.args, context, relation, pattern)) {
         const queriedArgs = pattern.filter( (arg) => context[arg].query )
         if (queriedArgs.length == 1) {
           relation[queriedArgs[0]] = { ...relation[queriedArgs[0]], focus: true }

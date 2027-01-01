@@ -1,4 +1,4 @@
-async function unify_helper (args, pattern, template, value) {
+async function unify_helper (args, template, value, pattern) {
   const matches = (t, v) => {
     if (typeof t == 'string' || typeof v == 'string') {
       return t == v
@@ -27,24 +27,28 @@ async function unify_helper (args, pattern, template, value) {
     
     return t.value && v.value && t.value == v.value
   }
-  
-  for (const arg of pattern) {
-    const u = await args.unify(template[arg], value[arg])
-    if (u?.marker == 'undefined') { 
-      return false
-    }   
-    if (u !== undefined) {
-      if (u) {
-        continue
-      } else {
+
+  if (!pattern) {
+    return template.value && (template.value == value.marker || template.value == value.value)
+  } else {
+    for (const arg of pattern) {
+      const u = await args.unify(template[arg], value[arg])
+      if (u?.marker == 'undefined') { 
         return false
+      }   
+      if (u !== undefined) {
+        if (u) {
+          continue
+        } else {
+          return false
+        }
+      }
+      if (!matches(template[arg], value[arg])) {
+        return null
       }
     }
-    if (!matches(template[arg], value[arg])) {
-      return null
-    }
+    return value
   }
-  return value
 }
 
 module.exports = {
